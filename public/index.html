@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Потоки и файловый шлюз</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <p class="eyebrow">Практическая работа 4.1</p>
+        <h1>Файловый шлюз</h1>
+        <p>Потоковое воспроизведение медиа и сборка ZIP без временных файлов.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="media-title">
+        <div class="section-heading">
+          <div>
+            <p class="step">01</p>
+            <h2 id="media-title">Медиаплеер</h2>
+          </div>
+          <span class="badge">HTTP Range</span>
+        </div>
+        <div id="media-list" class="media-list" aria-label="Список медиафайлов"></div>
+        <div id="player" class="player">
+          <p class="empty">Выберите файл для воспроизведения.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <div>
+            <p class="step">02</p>
+            <h2 id="archive-title">Архиватор</h2>
+          </div>
+          <span class="badge">ZIP на лету</span>
+        </div>
+        <form method="GET" action="/api/archive">
+          <fieldset>
+            <legend>Файлы для архива</legend>
+            <div id="file-list" class="file-list"></div>
+          </fieldset>
+          <div class="form-footer">
+            <p id="selection-summary">Выберите один или несколько файлов</p>
+            <button type="submit">Скачать ZIP</button>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        <span>Node.js Streams</span>
+        <span>206 Partial Content</span>
+        <span>Archiver</span>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
